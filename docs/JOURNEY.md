@@ -73,3 +73,14 @@ Not run: 131K/245K NIAH and the 1M needle — the context cap is 104,448 tokens 
 - The KV pool on this arch pays for both attention KV (block 2112 tokens) and GDN state per
   sequence (~26 MiB/seq) — context and concurrency are two ends of the same 1.7 GiB pool.
 - Numbers are n=1; the 5090 is also the desktop GPU (though the display was moved off).
+
+## 8. Post-reboot: display off the 5090, context ladder
+
+After moving the monitor fully to the iGPU (no cable on the 5090) and rebooting:
+- VRAM idle = **0 MiB** (the 633 MiB display session does not clear until reboot; the cable
+  removal alone only dropped 905 → 633 MiB).
+- `--gpu-memory-utilization 0.97` now boots and gives a context ladder as `max_num_seqs` falls:
+  16 → 109,824 tokens; 8 → 120,384; 1 → **126,720** (KV 128,365 tokens).
+- NIAH: 110,086 tok → 5/5 (TTFT 9.2 s); 122,954 tok → 5/5 (TTFT 9.1 s, 13.5k tok/s prefill).
+- vLLM still reports "Free memory on device (30.0/31.84 GiB)" — WSL caps what CUDA can see.
+  Results: `results/niah-5090-120k.json`, `results/niah-5090-126k.json`.

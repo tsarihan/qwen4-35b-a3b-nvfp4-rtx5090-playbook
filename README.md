@@ -31,8 +31,8 @@ playbooks in this series.
 | max concurrency | **16** (`max_num_seqs`, Mamba-cache bound) | 128 (tuned) |
 | prefix cache (41K tok) | TTFT 2.1 s → **0.09 s** (**24×**) | — |
 | prefill | **16.7–17.9k tok/s** (TTFT 0.2 s @4K, 1.8 s @32K, 3.7 s @65K) | 3.5–3.8k tok/s |
-| NIAH 5/5 | 4K, 32K, 65K | 4K, 32K, 131K, 245K |
-| **context cap** | **104,448 tokens** (KV 110,683 tokens) | 1,048,576 |
+| NIAH 5/5 | 4K, 32K, 65K, 110K, 123K (last two post-reboot) | 4K, 32K, 131K, 245K |
+| **context cap** | **104,448 tokens** shipped config (gmu 0.945, 16 seq, KV 110,683); **126,720** with display off + reboot + gmu 0.97, 1 seq (KV 128,365) | 1,048,576 |
 | 1M needle | ❌ doesn't fit (needs ~13 GiB KV) | ✅ 370 s |
 
 **The one thing to take away:** Qwen4-35B-A3B fits one 32 GB consumer card **only** as NVIDIA's
@@ -137,7 +137,7 @@ Knee (TTFT p50 still < 5 s) = **16**. At 16 streams the p50 TTFT of 3.2 s is alr
 | 32K | 33,059 | **5/5** | 1.8 s | 17.9k |
 | 65K | 65,513 | **5/5** | 3.7 s | 17.9k |
 
-Not run: 131K/245K NIAH and the 1M needle — they exceed the 104,448-token context cap.
+Not run: 131K/245K NIAH and the 1M needle — they exceed the context cap (104,448 shipped config; 126,720 max post-reboot, see Finding 7).
 
 ---
 
@@ -169,10 +169,26 @@ The GB10 playbooks serve the same model at 1,048,576 tokens on 128 GB unified me
 5090 the KV budget is ~1.7 GiB: 262,144 tokens alone needs ~3.24 GiB of KV (vLLM's own estimate),
 and a 1M-token request needs ~13 GiB. **The 1M needle and 245K NIAH remain GB10-only numbers.**
 
-### 5. Display cable costs ~270 MiB of VRAM
-Idle (nothing on the card): **905 MiB** with a display attached → **633 MiB** after moving the
-display to the iGPU (unplugging the display cable is enough — no reboot). That freed the headroom
-that raised the context cap from 97,152 to 104,448 at gmu 0.945.
+### 5. The display on the 5090: unplugging frees ~270 MiB, a reboot is needed to free the rest
+Idle (nothing on the card): **905 MiB** with a display attached → **633 MiB** right after
+unplugging the display cable. Windows keeps the display session (dwm.exe, 1920×1200) on the 5090
+until a **reboot**; after rebooting with no cable on the 5090 it idles at **0 MiB** and the
+driver reports no display output on the card. With the card truly display-free, gmu **0.97**
+boots (the first 633 MiB step alone raised the cap 97,152 → 104,448 at gmu 0.945).
+
+### 7. Post-reboot context ladder — how far a 32 GB card can actually go
+After moving the display off the 5090 and rebooting (VRAM idle 0 MiB), with `--gpu-memory-utilization 0.97`:
+
+| `max_num_seqs` | `max-model-len` | KV tokens | NIAH at the top of the range |
+|---|---|---|---|
+| 16 | 109,824 | 113,007 | — |
+| 8 | 120,384 | 122,010 | 110,086 tok → **5/5** (TTFT 9.2 s, 11.9k tok/s) |
+| 1 | **126,720** | 128,365 | 122,954 tok → **5/5** (TTFT 9.1 s, 13.5k tok/s) |
+
+vLLM still reports "Free memory on device (30.0/31.84 GiB)" — WSL caps what CUDA sees — so the
+gain comes entirely from the higher `gpu_memory_utilization` now that nothing else is on the card.
+Each halving of `max_num_seqs` buys ~5–10K tokens; 126,720 is the ceiling (1 stream).
+Results: `results/niah-5090-120k.json`, `results/niah-5090-126k.json`.
 
 ### 6. What we did NOT test / known limits
 - SWE-bench Pro / evalplus (the GB10 FP8 playbooks have SWE-bench pending too).
@@ -192,6 +208,7 @@ scripts/
   qwen4_tests.py        decode | prefix | sweep | niah | needle1m (same as the GB10 playbooks)
 results/
   decode-5090-final.json, sweep-5090-final.json, prefix-5090-final.json, niah-5090-final.json
+  niah-5090-120k.json, niah-5090-126k.json   (post-reboot context ladder, Finding 7)
   decode-5090-tuned.json, sweep-5090-tuned.json, prefix-5090-tuned.json, niah-5090-tuned.json
   qwen4-5090-final.log  container log of the final boot (memory accounting lines)
 ```

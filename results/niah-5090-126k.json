@@ -1,0 +1,28 @@
+{
+ "model": "Qwen4-35B-A3B",
+ "base_url": "http://localhost:8000",
+ "needles": 5,
+ "results": [
+  {
+   "target": 123000,
+   "prompt_tokens": 122954,
+   "ttft_s": 9.12660002708435,
+   "prefill_tps": 13472.048696679849,
+   "completion_tokens": 228,
+   "reasoning_tokens": 146,
+   "decode_tps": 278.25437937981627,
+   "total_s": 9.945994138717651,
+   "needles_found": "5/5",
+   "all_found": true,
+   "per_needle": {
+    "vault authorization code@0.10": true,
+    "emergency bypass phrase@0.30": true,
+    "cold storage locker id@0.50": true,
+    "relay handshake token@0.70": true,
+    "archive retrieval key@0.90": true
+   },
+   "answer_head": "vault authorization code: CRIMSON-LYNX-4696\nemergency bypass phrase: OTTER-LYNX-5644\ncold storage locker id: COBALT-LYNX-7948\nrelay handshake token: KESTREL-VERMILION-5287\narchive retrieval key: COBAL",
+   "error": null
+  }
+ ]
+}

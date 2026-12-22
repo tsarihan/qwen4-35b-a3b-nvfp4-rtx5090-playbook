@@ -1,0 +1,81 @@
+{
+ "model": "Qwen4-35B-A3B",
+ "max_tokens": 512,
+ "rows": [
+  {
+   "concurrency": 1,
+   "success": 1,
+   "failed": 0,
+   "errors": [],
+   "wall_s": 2.4236526489257812,
+   "ttft_mean_s": 0.25940537452697754,
+   "ttft_p50_s": 0.25940537452697754,
+   "ttft_max_s": 0.25940537452697754,
+   "out_tokens_total": 512,
+   "out_tokens_mean": 512,
+   "prompt_tokens_mean": 67,
+   "per_stream_decode_tps": 236.61001843644044,
+   "aggregate_tps": 211.2818216950844
+  },
+  {
+   "concurrency": 2,
+   "success": 2,
+   "failed": 0,
+   "errors": [],
+   "wall_s": 2.3970444202423096,
+   "ttft_mean_s": 0.1056663990020752,
+   "ttft_p50_s": 0.1056663990020752,
+   "ttft_max_s": 0.10945892333984375,
+   "out_tokens_total": 1024,
+   "out_tokens_mean": 512,
+   "prompt_tokens_mean": 67,
+   "per_stream_decode_tps": 227.93962998306628,
+   "aggregate_tps": 427.2431501558728
+  },
+  {
+   "concurrency": 4,
+   "success": 4,
+   "failed": 0,
+   "errors": [],
+   "wall_s": 2.839794635772705,
+   "ttft_mean_s": 0.128889799118042,
+   "ttft_p50_s": 0.13048326969146729,
+   "ttft_max_s": 0.13117313385009766,
+   "out_tokens_total": 2048,
+   "out_tokens_mean": 512,
+   "prompt_tokens_mean": 67.25,
+   "per_stream_decode_tps": 196.88685553978513,
+   "aggregate_tps": 721.397249784314
+  },
+  {
+   "concurrency": 8,
+   "success": 8,
+   "failed": 0,
+   "errors": [],
+   "wall_s": 5.509706020355225,
+   "ttft_mean_s": 0.5231197476387024,
+   "ttft_p50_s": 0.12413942813873291,
+   "ttft_max_s": 3.3251938819885254,
+   "out_tokens_total": 4096,
+   "out_tokens_mean": 512,
+   "prompt_tokens_mean": 67.375,
+   "per_stream_decode_tps": 168.99895593374805,
+   "aggregate_tps": 743.826181997728
+  },
+  {
+   "concurrency": 16,
+   "success": 16,
+   "failed": 0,
+   "errors": [],
+   "wall_s": 11.90015172958374,
+   "ttft_mean_s": 3.471831366419792,
+   "ttft_p50_s": 3.1992028951644897,
+   "ttft_max_s": 9.5844247341156,
+   "out_tokens_total": 8192,
+   "out_tokens_mean": 512,
+   "prompt_tokens_mean": 68.75,
+   "per_stream_decode_tps": 139.933511653726,
+   "aggregate_tps": 688.8554601032168
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+Qwen4-35B-A3B NVFP4 on one RTX 5090 (SM120, 32 GB, WSL2): vLLM serving playbook
+Copyright (c) 2026 Tom Sarihan, Desnet AI LLC
+
+Licensed under the Apache License, Version 2.0.
+
+This work is measured on, and builds on, the following third-party projects.
+All trademarks, container images and model weights remain the property of their respective owners.
+
+  Qwen4-35B-A3B                         Qwen (Alibaba), Apache-2.0
+  nvidia/Qwen4-35B-A3B-NVFP4            NVIDIA, ModelOpt MIXED_PRECISION quantization of Qwen4-35B-A3B (Apache-2.0)
+  vLLM                                  the vLLM project, Apache-2.0 (image vllm/vllm-openai:qwen4)
+  Qwen4 test harness                    tsarihan/qwen4-35b-a3b-fp8-official-engines-dgx-spark-playbook (this series)
+
+No model weights or container images are redistributed in this repository. Scripts and results only.

@@ -1,0 +1,24 @@
+{
+ "model": "Qwen4-35B-A3B",
+ "target_tokens": 64000,
+ "rows": [
+  {
+   "pass": 1,
+   "ttft_s": 2.2634763717651367,
+   "total_s": 2.3076982498168945,
+   "prompt_tokens": 41384,
+   "prefill_tps": 18283.380607029412,
+   "code_found": true,
+   "error": null
+  },
+  {
+   "pass": 2,
+   "ttft_s": 0.08501553535461426,
+   "total_s": 0.1286466121673584,
+   "prompt_tokens": 41384,
+   "prefill_tps": 486781.61970491975,
+   "code_found": true,
+   "error": null
+  }
+ ]
+}
